@@ -5,8 +5,6 @@ import {
   Camera,
   CircleCheck,
   CircleAlert,
-  Eye,
-  FileImage,
   ImagePlus,
   LoaderCircle,
   Pause,
@@ -19,7 +17,7 @@ import {
   Settings2,
   QrCode,
 } from "lucide-react";
-import { Share, CopyLink, LinkLabel } from "../share";
+import { Share, CustomerLink, LinkLabel } from "../share";
 import { SITE, MAX_FILE, imageURL, type Profile } from "@/lib/model";
 
 type Pending = { file: Blob; url: string; recognized: boolean };
@@ -108,6 +106,13 @@ export default function Editor({
   signout: string;
 }) {
   const [data, setData] = useState(initial);
+  const delivered = useRef<HTMLDialogElement>(null);
+  const [publishedVersion, setPublishedVersion] = useState<string | null>(null);
+  useEffect(() => {
+    const box = delivered.current;
+    if (box && !box.open && data.published && data.version === publishedVersion)
+      box.showModal();
+  }, [publishedVersion, data.version, data.published]);
   const [title, setTitle] = useState(initial.title),
     [note, setNote] = useState(initial.note);
   const [picked, setPicked] = useState<Pending | null>(null);
@@ -179,13 +184,16 @@ export default function Editor({
         return;
       }
       setData(json);
+      setPublishedVersion(
+        intent === "publish" && json.published ? json.version : null,
+      );
       setPicked(null);
       setChecked(false);
       setTitle(json.title);
       setNote(json.note);
       setMessage(
         intent === "publish"
-          ? "已发布。原链接和分享海报继续有效。"
+          ? "已发布，客户可以通过原链接查看最新二维码。"
           : intent === "pause"
             ? "已暂停，客户暂时看不到二维码。"
             : "二维码已移除。",
@@ -210,7 +218,7 @@ export default function Editor({
         <header className="bar adminBar">
           <h1>
             <img src="/favicon.svg" alt="" />
-            咨询卡片管理
+            开发者后台
           </h1>
           <a href={signout} target="_top" className="quiet">
             <LogOut size={16} />
@@ -235,7 +243,7 @@ export default function Editor({
             <p className="hint">
               {data.hasImage
                 ? "最近保存于 " + stamp(data.updated) + "（北京时间）"
-                : "请选择要向客户展示的微信二维码原图。"}
+                : "上传微信二维码，保存并发布后即可复制客户链接。"}
             </p>
             <input
               ref={fileInput}
@@ -418,50 +426,68 @@ export default function Editor({
           </section>
           <div className="side">
             <section className="panel">
-              <LinkLabel>发给客户</LinkLabel>
-              <p className="hint">
-                {data.published
-                  ? "换码后链接不变，客户重新打开即可看到新码。"
-                  : "发布后再分享，客户才能看到二维码。"}
-              </p>
+              <LinkLabel>
+                {data.published && !dirty ? "发给客户" : "客户页面预览"}
+              </LinkLabel>
               <div className="sample">
-                <img src="/cover.png" alt="" />
+                <img src="/cover.png" alt="点击咨询" />
                 <div>
                   <b>{title || "卡片标题"}</b>
                   <p>{note}</p>
                 </div>
               </div>
-              <div className="options">
-                <CopyLink path="/">复制咨询卡片链接</CopyLink>
-                <CopyLink path="/qr">复制二维码直达链接</CopyLink>
-                <Share poster />
-              </div>
-              <div className="previews">
-                <a
-                  className="textlink"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="/"
-                >
-                  <Eye size={17} />
-                  查看客户页
-                </a>
-                <a
-                  className="textlink"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  href="/qr"
-                >
-                  <FileImage size={17} />
-                  查看二维码页
-                </a>
-              </div>
+              {data.published && !dirty ? (
+                <>
+                  <p className="hint">
+                    客户无需登录或输入密码。打开链接后，点击“我要咨询”即可查看二维码。
+                  </p>
+                  <CustomerLink developer />
+                  <Share poster />
+                </>
+              ) : (
+                <p className="hint">
+                  {data.published
+                    ? "修改尚未发布，客户仍能看到上一次保存的内容。"
+                    : data.hasImage && !dirty
+                      ? "已暂停展示。恢复后可再次复制原客户链接。"
+                      : "点击“保存并发布”后，客户链接会自动弹出。客户打开后点击“我要咨询”就能看到二维码，无需登录。"}
+                </p>
+              )}
             </section>
             <p className="asideNote">
-              发图片时请选择“保存分享海报”。客户识别海报上的入口码，就能看到当前发布的二维码。直接发出的微信二维码原图不会自动更新。
+              客户链接固定不变。更换二维码后，客户重新打开原链接就能看到新码。请将后台地址留给自己使用。
             </p>
           </div>
         </div>
+        <dialog
+          className="delivery"
+          ref={delivered}
+          aria-labelledby="deliveryTitle"
+          onClose={() => setPublishedVersion(null)}
+        >
+          {publishedVersion && data.published && (
+            <section className="dialogInner">
+              <div className="bar">
+                <h2 id="deliveryTitle">
+                  <CircleCheck size={24} />
+                  二维码已发布
+                </h2>
+                <button
+                  className="icon"
+                  aria-label="关闭"
+                  type="button"
+                  onClick={() => delivered.current?.close()}
+                >
+                  <X size={22} />
+                </button>
+              </div>
+              <p className="hint">
+                把下方链接发给客户。无需登录或输入密码，点击“我要咨询”即可查看二维码。
+              </p>
+              <CustomerLink developer />
+            </section>
+          )}
+        </dialog>
         <dialog ref={confirm} aria-label="移除二维码">
           <section className="dialogInner">
             <h2>移除当前二维码？</h2>

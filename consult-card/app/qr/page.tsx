@@ -18,7 +18,7 @@ export default async function QR() {
             <ChevronLeft size={21} />
             返回
           </a>
-          <Share direct />
+          <Share />
         </header>
         <Contact initial={p} />
       </div>

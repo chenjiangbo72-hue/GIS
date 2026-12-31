@@ -8,7 +8,7 @@ import { ownerOK, readProfile } from "@/lib/storage";
 import { ShieldCheck, LockKeyhole, RefreshCw } from "lucide-react";
 import Editor from "./editor";
 export const dynamic = "force-dynamic";
-export const metadata = { title: "咨询卡片管理" };
+export const metadata = { title: "开发者后台" };
 export default async function Admin() {
   const user = await getChatGPTUser();
   const exit = chatGPTSignOutPath("/admin");
@@ -19,11 +19,11 @@ export default async function Admin() {
           <span className="lockIcon">
             <LockKeyhole size={29} />
           </span>
-          <h1>咨询卡片管理</h1>
+          <h1>开发者后台</h1>
           <p>
             {user
               ? "此账号没有管理权限，请切换到创建本站的账号。"
-              : "请用创建本站的 ChatGPT 账号登录，上传或更换二维码。"}
+              : "请用创建本站的 ChatGPT 账号登录管理二维码。客户打开咨询链接无需登录。"}
           </p>
           <a
             className="action"
@@ -34,7 +34,7 @@ export default async function Admin() {
             {user ? "切换登录账号" : "使用 ChatGPT 登录"}
           </a>
           <a className="textlink" href="/">
-            查看客户页
+            预览客户页面
           </a>
         </section>
       </main>

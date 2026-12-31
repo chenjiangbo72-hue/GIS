@@ -9,7 +9,7 @@ const model = await readFile(
 );
 const origin = model.match(/const SITE = "(https:[^"]+)"/)?.[1];
 if (!origin) throw Error("SITE is missing");
-const target = new URL("/qr", origin).href;
+const target = new URL("/", origin).href;
 const qr = qrcode(0, "Q");
 qr.addData(target);
 qr.make();
@@ -61,7 +61,7 @@ const template =
   '<g stroke="#192b25" stroke-width="7" stroke-linejoin="round" fill="#ffdb4c">' +
   '<path d="M153 746Q158 795 194 804Q161 813 153 862Q145 813 112 804Q147 797 153 746Z"/>' +
   '<path d="M923 1114Q930 1169 963 1177Q932 1188 923 1240Q914 1188 881 1177Q914 1168 923 1114Z"/></g>' +
-  '<text x="540" y="1400" text-anchor="middle" font-size="51" font-weight="bold" font-family="Noto Sans CJK SC,sans-serif" fill="#152a22">长按识别或扫码，查看联系方式</text></svg>';
+  '<text x="540" y="1400" text-anchor="middle" font-size="51" font-weight="bold" font-family="Noto Sans CJK SC,sans-serif" fill="#152a22">长按识别或扫码，打开咨询卡片</text></svg>';
 const png = await sharp(Buffer.from(template))
   .composite([{ input: banner, top: 64, left: 60 }])
   .png({ palette: true, quality: 98 })

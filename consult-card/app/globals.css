@@ -831,3 +831,45 @@ input:not([type="checkbox"], [type="file"]) {
     left: -12px;
   }
 }
+.customerLink {
+  margin-top: 15px;
+  min-width: 0;
+}
+.address {
+  display: block;
+  background: #f0f8eb;
+  color: #135737;
+  padding: 12px 13px;
+  border: 1px solid #c8dfc6;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  font-size: 0.97rem;
+  font-weight: 600;
+  user-select: all;
+  -webkit-user-select: all;
+  line-height: 1.55;
+}
+.customerLink .options {
+  margin-top: 14px;
+}
+.customerLink .review {
+  margin: 8px 0 9px;
+}
+.delivery h2 svg {
+  color: #187747;
+}
+.delivery .dialogInner {
+  padding: 23px 22px 10px;
+}
+.delivery .hint {
+  margin-top: 14px;
+}
+.delivery .review {
+  margin-bottom: 0;
+}
+.posterButton {
+  margin-top: 10px;
+}
+.grid > * {
+  min-width: 0;
+}
