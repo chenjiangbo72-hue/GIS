@@ -873,3 +873,78 @@ input:not([type="checkbox"], [type="file"]) {
 .grid > * {
   min-width: 0;
 }
+.offlineFiles {
+  margin: 11px 0 15px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+.offlineFiles .filesToggle {
+  background: #dcf7dc;
+  color: #135235;
+  border: 1.5px solid #9bd4ab;
+}
+.offlineFiles .hint {
+  font-size: 0.86rem;
+  margin: 9px 0 0;
+  text-align: left;
+}
+.fileList {
+  display: grid;
+  gap: 9px;
+}
+.fileList .hint:last-child {
+  margin: 0;
+  background: #fff1cd;
+  color: #69491d;
+  padding: 9px 12px;
+  border-radius: 12px;
+}
+.fileRow,
+.fileRow a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fileRow a {
+  flex: 1;
+  background: white;
+  border-radius: 14px;
+  padding: 11px;
+  min-height: 60px;
+  color: #174633;
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.fileRow a:hover {
+  background: #f6fcf4;
+  border-color: #478963;
+}
+.fileRow span {
+  flex: 1;
+}
+.fileRow small {
+  display: block;
+  font-size: 0.79rem;
+  line-height: 1.5;
+  color: var(--mute);
+  margin-top: 3px;
+}
+.fileRow .icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+.filePreview {
+  margin: 0;
+  border: 0;
+}
+.filePreview summary {
+  font-size: 0.9rem;
+  min-height: 35px;
+  color: #196440;
+}
+.filePreview img {
+  width: min(100%, 300px);
+  height: auto;
+  max-height: none;
+}

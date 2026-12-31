@@ -83,6 +83,8 @@ try {
   assert.equal((await result.json()).published, true);
   const publishedAdmin = await (await get("/admin", owner)).text();
   assert.match(publishedAdmin, /复制客户链接/);
+  assert.match(publishedAdmin, /保存离线文件/);
+  assert.doesNotMatch(emptyConsole, /保存离线文件/);
   assert.doesNotMatch(publishedAdmin, /复制二维码直达链接/);
   assert.ok(publishedAdmin.includes('href="' + CUSTOMER_URL + '"'));
   assert.equal(new URL(CUSTOMER_URL).pathname, "/");
@@ -91,14 +93,20 @@ try {
   const html = await landing.text();
   assert.match(html, /测试卡片/);
   assert.match(html, /我要咨询/);
-  assert.doesNotMatch(html, /\/signin-with-chatgpt|\/admin|复制客户链接/);
+  assert.doesNotMatch(
+    html,
+    /\/signin-with-chatgpt|\/admin|复制客户链接|保存离线文件/,
+  );
   const destination = html.match(/<a [^>]*href="(\/qr)"/)?.[1];
   assert.equal(destination, "/qr");
   const next = await get(destination);
   assert.equal(next.status, 200);
   const contact = await next.text();
   assert.match(contact, /保存二维码/);
-  assert.doesNotMatch(contact, /\/signin-with-chatgpt|\/admin|复制客户链接/);
+  assert.doesNotMatch(
+    contact,
+    /\/signin-with-chatgpt|\/admin|复制客户链接|保存离线文件/,
+  );
   const src = contact.match(/<img [^>]*src="(\/api\/code\?v=[^"]+)"/)?.[1];
   assert.ok(src);
   const customer = await get(src);

@@ -143,12 +143,12 @@ export function Share({ poster = false }: { poster?: boolean }) {
         type="button"
         onClick={open}
         className={poster ? "soft" : "share"}
-        aria-label={poster ? "保存分享海报" : "分享"}
+        aria-label={poster ? "保存在线链接海报" : "分享"}
       >
         {poster ? (
           <>
             <Photo size={19} />
-            保存分享海报
+            保存在线链接海报
           </>
         ) : (
           <>

@@ -17,6 +17,7 @@ import {
   Settings2,
   QrCode,
 } from "lucide-react";
+import { OfflineFiles } from "./files";
 import { Share, CustomerLink, LinkLabel } from "../share";
 import { SITE, MAX_FILE, imageURL, type Profile } from "@/lib/model";
 
@@ -442,6 +443,7 @@ export default function Editor({
                     客户无需登录或输入密码。打开链接后，点击“我要咨询”即可查看二维码。
                   </p>
                   <CustomerLink developer />
+                  <OfflineFiles key={data.version} profile={data} />
                   <Share poster />
                 </>
               ) : (
@@ -482,9 +484,10 @@ export default function Editor({
                 </button>
               </div>
               <p className="hint">
-                把下方链接发给客户。无需登录或输入密码，点击“我要咨询”即可查看二维码。
+                可以复制链接，也可以保存文件发给客户。客户无需登录或输入密码。
               </p>
               <CustomerLink developer />
+              <OfflineFiles key={data.version} profile={data} />
             </section>
           )}
         </dialog>
